@@ -1,7 +1,6 @@
 package threads;
  
 import game.Board;
-import java.util.List;
 import java.util.Random;
 
 public class Neo extends Thread {

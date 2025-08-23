@@ -5,8 +5,8 @@ import threads.Agent;
 import java.util.List;
 
 public class MatrixGame {
-    private static final int ROWS = 12;
-    private static final int COLS = 12;
+    private static final int ROWS = 10;
+    private static final int COLS = 10;
     private static Board board = new Board(ROWS, COLS);
     private static boolean gameOver = false;
     
@@ -24,7 +24,11 @@ public class MatrixGame {
         
         while (!gameOver) {
             try {
+
                 Thread.sleep(500);
+
+                System.out.print("\033[H\033[2J");
+                System.out.flush();
                 board.print();
 
                 if (neo.hasWon()) {
