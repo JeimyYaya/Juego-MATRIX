@@ -27,7 +27,7 @@ public class Agent extends Thread{
             try {
                 Thread.sleep(600 + rand.nextInt(400)); 
             } catch (InterruptedException e) {
-                System.out.println("Hilo de Agente interrumpido");
+                //System.out.println("Hilo de Agente interrumpido");
                 activeExecution = false;
             }
         }
@@ -62,7 +62,7 @@ public class Agent extends Thread{
         row = newRow;
         col = newCol;
 
-        board.print();
+        //board.print();
     }
 
     public boolean hasCaughtNeo() {

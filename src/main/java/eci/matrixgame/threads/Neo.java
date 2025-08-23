@@ -9,16 +9,14 @@ public class Neo extends Thread {
     private int col;
     private Board board;
     private Board.Position phone;
-    private List<Agent> agents;
     private boolean activeExecution = true;
     
     public Neo(int row, int col, Board board, 
-               Board.Position phone, List<Agent> agents) {
+               Board.Position phone) {
         this.row = row;
         this.col = col;
         this.board = board;
         this.phone = phone;
-        this.agents = agents;
     }
     
     @Override
@@ -31,7 +29,7 @@ public class Neo extends Thread {
             try {
                 Thread.sleep(800 + rand.nextInt(400)); 
             } catch (InterruptedException e) {
-                System.out.println("Hilo de Neo interrumpido");
+                //System.out.println("Hilo de Neo interrumpido");
                 activeExecution = false;
             }
         }
@@ -68,7 +66,7 @@ public class Neo extends Thread {
         row = newRow;
         col = newCol;
 
-        board.print();
+        //board.print();
     }
 
     public boolean hasWon() {

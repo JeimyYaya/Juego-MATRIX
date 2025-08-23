@@ -1,7 +1,6 @@
 package game;
 
 import java.util.*;
-import javax.swing.text.Position;
 
 import threads.Neo;
 import threads.Agent;
@@ -32,7 +31,7 @@ public class Board {
         }
         
         Random rand = new Random();
-        for (int i = 0; i < (rows * cols * 0.15); i++) {
+        for (int i = 0; i < (rows * cols * 0.07); i++) {
             int r = rand.nextInt(rows);
             int c = rand.nextInt(cols);
             if (grid[r][c] == '.') {
@@ -57,9 +56,9 @@ public class Board {
         } while (grid[r][c] != '.');
         
         grid[r][c] = 'N';
-        neo = new Neo(r, c, this, phone, agents);
+        neo = new Neo(r, c, this, phone);
 
-        int numAgents = 3 + rand.nextInt(3);
+        int numAgents = 1 + rand.nextInt(3);
         for (int i = 0; i < numAgents; i++) {
             do {
                 r = rand.nextInt(rows);
@@ -71,12 +70,6 @@ public class Board {
             agents.add(agent);
         }
         
-    }
-
-    public synchronized void placeEntity(int x, int y, char type) {
-        if (grid[x][y] == '.') {
-            grid[x][y] = type;
-        }
     }
 
     public synchronized boolean validMovement(int row, int col) {
